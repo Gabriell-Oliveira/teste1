@@ -1,0 +1,36 @@
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" 
+    "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+
+<html xmlns="http://www.w3.org/1999/xhtml"
+	xmlns:ui="http://xmlns.jcp.org/jsf/facelets"
+	xmlns:h="http://xmlns.jcp.org/jsf/html"
+	xmlns:p="http://primefaces.org/ui"
+	xmlns:f="http://xmlns.jcp.org/jsf/core">
+	<h:head><title>Primeiro Primefaces</title></h:head>
+	<h:body>
+		<h:form id="formulario">
+			<p:panelGrid columns="2">	
+				<p:outputLabel value="Filme:"/>
+				<p:inputText value="#{filmeBean.filme.nome}"/>
+				
+				<p:outputLabel value="Data lançamento: "/>
+				<p:datePicker value="#{filmeBean.filme.dataLancamento}" showIcon="true"/>
+				
+				<p:outputLabel value="Nota:"/>
+				<p:rating value="#{filmeBean.filme.nota}"/>
+				
+				<p:outputLabel value="Estilo: "/>
+				<p:selectOneRadio value="#{filmeBean.filme.estilo}">
+					<f:selectItem itemValue="Terror" itemLabel="Terror"/>
+					<f:selectItem itemValue="Ação" itemLabel="Ação"/>
+					<f:selectItem itemValue="Comédia" itemLabel="Comédia"/>
+				</p:selectOneRadio>
+				
+				<p:commandButton value="Salvar" action="#{filmeBean.salvar()}" update="formulario"/>
+				<p:link outcome="listagem" value="listar"/>
+			</p:panelGrid>	
+		
+		</h:form>
+	</h:body>
+
+</html>
